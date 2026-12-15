@@ -23,6 +23,8 @@ def check_gate(line):
     """The sealed gate: UTF-8 text of 1 to 160 characters, not only space."""
     if not line.strip():
         raise ValueError("entry line is only white space")
+    if "\n" in line or "\r" in line:
+        raise ValueError("entry must be one line, with no line break in it")
     if not 1 <= len(line) <= 160:
         raise ValueError(f"entry line is {len(line)} characters, gate is 160")
     return line
